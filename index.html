@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Me Fit</title>
+    <link rel="stylesheet" href="style.css?v=2.1">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Module 1: Registration / Login -->
+        <div id="auth-view" class="view active">
+            <div class="auth-container glass">
+                <h1>MAKE ME <span class="highlight">FIT</span></h1>
+                <p>Your ultimate fitness journey begins here.</p>
+                <div class="form-group">
+                    <input type="text" id="reg-name" placeholder="Full Name" />
+                </div>
+                <div class="form-group split">
+                    <input type="number" id="reg-age" placeholder="Age" />
+                    <select id="reg-gender">
+                        <option value="">Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                <div class="form-group split">
+                    <input type="number" id="reg-height" placeholder="Height (cm)" />
+                    <input type="number" id="reg-weight" placeholder="Weight (kg)" />
+                </div>
+                <div class="form-group">
+                    <input type="password" id="reg-password" placeholder="Choose Password" />
+                </div>
+                <button class="btn btn-primary w-100" onclick="registerUser()">Start Journey</button>
+            </div>
+        </div>
+
+        <!-- Main App Layout (Hidden until login/register) -->
+        <div id="dashboard-view" class="view">
+            <nav class="sidebar">
+                <div class="brand">MM<span class="highlight">F</span></div>
+                <ul class="nav-links">
+                    <li onclick="switchTab(event, 'tab-dashboard')" class="active">Dashboard</li>
+                    <li onclick="switchTab(event, 'tab-nutrition')">Nutrition</li>
+                    <li onclick="switchTab(event, 'tab-exercise')">Exercise Plan</li>
+                    <li onclick="switchTab(event, 'tab-progress')">Progress</li>
+                    <li onclick="switchTab(event, 'tab-help')">Help Center</li>
+                </ul>
+                <div class="user-profile" onclick="logout()">
+                    <span id="user-name-display">User</span>
+                    <span>Logout 🚪</span>
+                </div>
+            </nav>
+
+            <main class="content">
+                <!-- Module 2: Dashboard / BMI -->
+                <section id="tab-dashboard" class="tab-content active">
+                    <header>
+                        <h2>Welcome back, <span id="dash-name" class="highlight">User</span></h2>
+                    </header>
+                    <div class="cards-grid">
+                        <div class="card stat-card">
+                            <h3>Current BMI</h3>
+                            <div class="bmi-value highlight" id="bmi-val">--</div>
+                            <div class="bmi-status" id="bmi-status">Waiting for data...</div>
+                        </div>
+                        <div class="card stat-card">
+                            <h3>Weight</h3>
+                            <div class="bmi-value" id="weight-val">--</div>
+                            <div class="bmi-status">Kilograms</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Module 3: Nutrition -->
+                <section id="tab-nutrition" class="tab-content">
+                    <header><h2>Nutrition Recommendation</h2></header>
+                    <div class="card">
+                        <h3 id="diet-plan-title">Your Plan</h3>
+                        <p id="diet-plan-desc">Analyze BMI to get a plan.</p>
+                        <div class="diet-tips glass">
+                            <h4>Hydration & Timing</h4>
+                            <ul>
+                                <li>Drink at least 3L of water daily.</li>
+                                <li>Eat exactly 2 hours prior to a workout.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Module 4: Exercise -->
+                <section id="tab-exercise" class="tab-content">
+                    <header><h2>Exercise & Fitness Plan</h2></header>
+                    <div class="card">
+                        <h3 id="workout-plan-title">Your Workout Plan</h3>
+                        <p id="workout-plan-desc">Analyze BMI to get a plan.</p>
+                        <div class="workout-schedule glass">
+                            <h4>Weekly Routine Focus</h4>
+                            <p id="workout-schedule-desc">Updating...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Module 5: Progress -->
+                <section id="tab-progress" class="tab-content">
+                    <header><h2>Progress Tracking</h2></header>
+                    <div class="card">
+                        <h3>Update Stats</h3>
+                        <div class="form-group split">
+                            <input type="number" id="update-weight" placeholder="New Weight (kg)" />
+                            <button class="btn btn-primary" onclick="updateProgress()">Update</button>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="progress-bar" style="width: 50%;"></div>
+                        </div>
+                        <p class="motivation">"Every workout is progress."</p>
+                    </div>
+                </section>
+
+                <!-- Module 6: Help Center -->
+                <section id="tab-help" class="tab-content">
+                    <header><h2>Help Center & Legal</h2></header>
+                    <div class="cards-grid">
+                        <div class="card faq-card">
+                            <h3 class="highlight">View FAQs</h3>
+                            <details><summary>How is BMI Calculated?</summary><p>Weight in kg divided by height in meters squared.</p></details>
+                            <details><summary>Can I change my plan?</summary><p>Your plan automatically updates when your BMI category changes.</p></details>
+                            
+                            <hr style="margin:20px 0; border-color:var(--border);">
+                            
+                            <h3 class="highlight">Usage Guidelines</h3>
+                            <ul style="color:var(--text-muted); margin-left:20px; font-size:0.9rem; line-height:1.6;">
+                                <li>Update your weight weekly for best tracking.</li>
+                                <li>Consult a physician before major dietary shifts.</li>
+                                <li>The workout schedules are baseline recommendations.</li>
+                            </ul>
+                            
+                            <hr style="margin:20px 0; border-color:var(--border);">
+                            
+                            <h3 style="color:#ef4444;">Health Disclaimer</h3>
+                            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.4;">Make Me Fit is an automated system providing generalized health and fitness suggestions based on BMI. These suggestions do not substitute professional medical advice. Always consult a certified trainer or doctor before starting any intense physical routine.</p>
+                        </div>
+                        
+                        <div class="card support-card glass">
+                            <h3 class="highlight">Submit Query / Feedback</h3>
+                            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:15px;">Need help? Found a bug? Let us know below.</p>
+                            <input type="text" placeholder="Subject" style="margin-bottom:10px;">
+                            <textarea placeholder="Your issue or feedback..." rows="4" style="width:100%; margin-bottom:10px;"></textarea>
+                            <button class="btn btn-primary w-100" onclick="alert('Query Submitted successfully! Our team will contact you shortly.')">Send Message</button>
+                            
+                            <hr style="margin:20px 0; border-color:var(--border);">
+                            
+                            <h3 class="highlight">Contact Support</h3>
+                            <p style="font-size:0.9rem; color:var(--text-muted); line-height: 1.8;">
+                                📧 support@makemefit.tech<br>
+                                📞 1-800-FIT-HELP<br>
+                                🕒 Mon-Fri, 9AM to 6PM EST
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script src="app.js?v=2.1"></script>
+</body>
+</html>
